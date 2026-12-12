@@ -2,7 +2,7 @@
 #include <Arduino.h>
 
 // ============================================================================
-// EchoRoom Hardware Pin Mapping (Verified on MB-102 Breadboard)
+// Sensatrium Hardware Pin Mapping (Verified on MB-102 Breadboard)
 // ============================================================================
 static const uint8_t PIN_DHT22       = 4;   // 3-pin DHT22 DATA
 static const int     PIN_I2C_SDA     = 21;  // GY-302 BH1750 SDA

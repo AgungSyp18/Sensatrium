@@ -1,5 +1,5 @@
 /*
- * EchoRoom - ESP32 Smart Room Monitor Firmware (Phase 2 Core)
+ * Sensatrium - ESP32 Smart Room Monitor Firmware (Phase 2 Core)
  *
  * Implements CONTEXT.md Sections 4-7:
  *  - 100 ms continuous HC-SR501 PIR polling (GPIO 13) after 60 s stabilization
@@ -125,14 +125,14 @@ void handleRisingEdgeAlerts() {
   const SensorReading& s = sensors.latest();
 
   if (aqEdge) {
-    String msg = String("[EchoRoom Alert] Gas/smoke level rose to ") +
+    String msg = String("[Sensatrium Alert] Gas/smoke level rose to ") +
                  String(s.aqIndex, 2) + "x baseline (threshold " + String(AQ_ALARM_SET_INDEX, 1) + "x).";
     Serial.println(msg);
     network.sendTelegramAlert(msg);
   }
 
   if (tempEdge) {
-    String msg = String("[EchoRoom Alert] Room temperature reached ") +
+    String msg = String("[Sensatrium Alert] Room temperature reached ") +
                  String(s.tempC, 1) + " C (threshold " + String(TEMP_ALARM_SET_C, 1) + " C).";
     Serial.println(msg);
     network.sendTelegramAlert(msg);
@@ -143,7 +143,7 @@ void setup() {
   Serial.begin(115200);
   delay(600);
   Serial.println("\n============================================================");
-  Serial.println(" EchoRoom Smart Room Monitor - Core Firmware Starting");
+  Serial.println(" Sensatrium Smart Room Monitor - Core Firmware Starting");
   Serial.println("============================================================");
 
   // Reconfigure ESP-IDF Task Watchdog to 30 s (covers TLS handshakes) and watch loopTask

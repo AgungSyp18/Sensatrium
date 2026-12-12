@@ -1,5 +1,5 @@
 /*
- * EchoRoom Diagnostic 05: All 4 Sensors + Active WiFi Radio Stress Test
+ * Sensatrium Diagnostic 05: All 4 Sensors + Active WiFi Radio Stress Test
  *
  * Verifies that BH1750 (I2C 21/22), DHT22 (GPIO 4), HC-SR501 (GPIO 13),
  * and MQ-135 (GPIO 32 / ADC1_CH4) all read cleanly together while the
@@ -56,7 +56,7 @@ void setup() {
   Serial.begin(115200);
   delay(800);
   Serial.println("\n============================================================");
-  Serial.println(" EchoRoom Test 05: All 4 Sensors + Active WiFi Radio Check");
+  Serial.println(" Sensatrium Test 05: All 4 Sensors + Active WiFi Radio Check");
   Serial.println("============================================================");
 
   pinMode(PIR_PIN, INPUT);

@@ -1,4 +1,4 @@
-# EchoRoom
+# Sensatrium
 
 ESP32-based smart room monitor that tracks temperature, humidity, ambient light, relative air quality, and room occupancy in real time, with edge inference, persistent offline buffering, Firebase Realtime Database sync, Telegram alerts, and a React + Vite analytics dashboard.
 
@@ -29,7 +29,7 @@ ESP32-based smart room monitor that tracks temperature, humidity, ambient light,
 ├── dashboard/                    # React 19 + TypeScript + Vite web dashboard
 ├── firmware/
 │   ├── diagnostics/              # Per-sensor & combined hardware test sketches
-│   └── echoroom/                 # Modular production ESP32 firmware
+│   └── sensatrium/               # Modular production ESP32 firmware
 └── tools/
     ├── live_monitor.py           # Local serial-to-HTTP monitor server
     └── monitor.html              # Live monitor frontend
@@ -48,14 +48,14 @@ ESP32-based smart room monitor that tracks temperature, humidity, ambient light,
 
 ## Quick Start
 
-### 1. Firmware (`firmware/echoroom/`)
+### 1. Firmware (`firmware/sensatrium/`)
 
-1. Copy `firmware/echoroom/secrets.example.h` to `firmware/echoroom/secrets.h` and fill in your Wi-Fi, Firebase RTDB, Telegram, and OTA credentials (`secrets.h` is git-ignored).
+1. Copy `firmware/sensatrium/secrets.example.h` to `firmware/sensatrium/secrets.h` and fill in your Wi-Fi, Firebase RTDB, Telegram, and OTA credentials (`secrets.h` is git-ignored).
 2. Compile and upload using `arduino-cli` with the `min_spiffs` partition scheme (for OTA + `LittleFS`):
 
 ```bash
-arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=min_spiffs firmware/echoroom
-arduino-cli upload -p /dev/ttyUSB0 --fqbn esp32:esp32:esp32:PartitionScheme=min_spiffs firmware/echoroom
+arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=min_spiffs firmware/sensatrium
+arduino-cli upload -p /dev/ttyUSB0 --fqbn esp32:esp32:esp32:PartitionScheme=min_spiffs firmware/sensatrium
 ```
 
 ### 2. Web Dashboard (`dashboard/`)

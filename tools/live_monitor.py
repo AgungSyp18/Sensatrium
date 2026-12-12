@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-EchoRoom Local Live Sensor Web Monitor
+Sensatrium Local Live Sensor Web Monitor
 Reads /dev/ttyUSB0 at 115200 baud (without resetting ESP32) and serves a live
 real-time HTML dashboard at http://127.0.0.1:8765 using Server-Sent Events.
 
@@ -22,9 +22,9 @@ import threading
 import time
 from pathlib import Path
 
-SERIAL_PORT = os.environ.get("ECHOROOM_PORT", "/dev/ttyUSB0")
+SERIAL_PORT = os.environ.get("SENSATRIUM_PORT", "/dev/ttyUSB0")
 HTTP_HOST = "127.0.0.1"
-HTTP_PORT = int(os.environ.get("ECHOROOM_HTTP_PORT", "8765"))
+HTTP_PORT = int(os.environ.get("SENSATRIUM_HTTP_PORT", "8765"))
 HTML_PATH = Path(__file__).resolve().parent / "monitor.html"
 
 state_lock = threading.Lock()
@@ -203,12 +203,12 @@ def main() -> None:
     t = threading.Thread(target=serial_reader_loop, daemon=True)
     t.start()
     server = ThreadedHTTPServer((HTTP_HOST, HTTP_PORT), MonitorHandler)
-    print(f"EchoRoom Live Monitor running at http://{HTTP_HOST}:{HTTP_PORT} (reading {SERIAL_PORT})")
+    print(f"Sensatrium Live Monitor running at http://{HTTP_HOST}:{HTTP_PORT} (reading {SERIAL_PORT})")
     sys.stdout.flush()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nStopping EchoRoom Live Monitor.")
+        print("\nStopping Sensatrium Live Monitor.")
 
 
 if __name__ == "__main__":

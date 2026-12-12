@@ -19,7 +19,7 @@ import {
 } from './types.ts';
 
 const RTDB_URL = (import.meta.env.VITE_FIREBASE_RTDB_URL ?? '').replace(/\/+$/, '');
-const COMFORT_STORAGE_KEY = 'echoroom.comfort.v1';
+const COMFORT_STORAGE_KEY = 'sensatrium.comfort.v1';
 
 function loadComfortConfig(): ComfortConfig {
   try {
@@ -216,7 +216,7 @@ export default function App() {
               </svg>
             </div>
             <div>
-              <h1>EchoRoom</h1>
+              <h1>Sensatrium</h1>
               <p className="subtitle">
                 {latest
                   ? `Pembacaan terakhir: ${formatWibDateTime(latest.ts)}${latest.buffered ? ' (buffer)' : ''}`

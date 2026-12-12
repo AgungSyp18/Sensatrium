@@ -1,5 +1,5 @@
 /*
- * EchoRoom Diagnostic 04: Two-Stage No-Multimeter Divider Check + MQ-135 ADC Test
+ * Sensatrium Diagnostic 04: Two-Stage No-Multimeter Divider Check + MQ-135 ADC Test
  *
  * IMPORTANT - DO STAGE A FIRST BEFORE TOUCHING 5V OR MQ-135!
  *
@@ -44,7 +44,7 @@ void setup() {
   bootMs = millis();
 
   Serial.println("\n============================================================");
-  Serial.println(" EchoRoom Test 04: 10k/10k Divider Self-Test + MQ-135 (G32)");
+  Serial.println(" Sensatrium Test 04: 10k/10k Divider Self-Test + MQ-135 (G32)");
   Serial.println("============================================================");
   Serial.println("Stage A (input=3V3): Expect V_pin ~ 1.55V - 1.75V (~1.65V)");
   Serial.println("Stage B (input=AO):  Expect V_pin < 2.50V (safe ceiling 3.1V)\n");

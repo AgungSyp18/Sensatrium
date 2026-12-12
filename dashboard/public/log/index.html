@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EchoRoom telemetry log</title>
+<title>Sensatrium telemetry log</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -764,8 +764,8 @@
         </svg>
       </div>
       <div>
-        <h1 id="headerTitle">EchoRoom telemetry log</h1>
-        <div class="subtitle" id="headerSubtitle"><span class="snapshot-badge"><span class="snapshot-dot" aria-hidden="true"></span>Static snapshot &middot; Latest data: 2026-12-03 03:08:36 WIB</span> <code>echoroom-if-default-rtdb-readings-export.json</code></div>
+        <h1 id="headerTitle">Sensatrium telemetry log</h1>
+        <div class="subtitle" id="headerSubtitle"><span class="snapshot-badge"><span class="snapshot-dot" aria-hidden="true"></span>Static snapshot &middot; Latest data: 2026-12-03 03:08:36 WIB</span> <code>sensatrium-readings-export.json</code></div>
       </div>
     </div>
     <div class="header-actions">
@@ -912,8 +912,8 @@ let RAW_RECORDS = [{"aq_alarm":false,"buffered":false,"hum":58.5,"light_on_empty
 
 const I18N = {
   en: {
-    docTitle: 'EchoRoom telemetry log',
-    headerTitle: 'EchoRoom telemetry log',
+    docTitle: 'Sensatrium telemetry log',
+    headerTitle: 'Sensatrium telemetry log',
     headerSubtitle: (latest, file) => `<span class="snapshot-badge"><span class="snapshot-dot" aria-hidden="true"></span>Static snapshot &middot; Latest data: ${latest}</span> <code>${file}</code>`,
     loadJson: 'Load JSON',
     exportCsv: 'Export CSV',
@@ -988,8 +988,8 @@ const I18N = {
     next: 'Next &rarr;',
   },
   id: {
-    docTitle: 'Log telemetri EchoRoom',
-    headerTitle: 'Log telemetri EchoRoom',
+    docTitle: 'Log telemetri Sensatrium',
+    headerTitle: 'Log telemetri Sensatrium',
     headerSubtitle: (latest, file) => `<span class="snapshot-badge"><span class="snapshot-dot" aria-hidden="true"></span>Arsip statis &middot; Data terakhir: ${latest}</span> <code>${file}</code>`,
     loadJson: 'Muat JSON',
     exportCsv: 'Ekspor CSV',
@@ -1067,7 +1067,7 @@ const I18N = {
 
 let currentLang = 'en';
 try {
-  const saved = localStorage.getItem('echoroom_log_lang');
+  const saved = localStorage.getItem('sensatrium_log_lang');
   if (saved === 'id' || saved === 'en') currentLang = saved;
 } catch (_) {}
 
@@ -1107,7 +1107,7 @@ let RECORDS = [];
 let SYNCED_SORTED = [];
 let fromTs = null;
 let toTs = null;
-let currentFileName = 'echoroom-if-default-rtdb-readings-export.json';
+let currentFileName = 'sensatrium-readings-export.json';
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -1781,7 +1781,7 @@ function renderTable() {
 
 function setLanguage(lang) {
   currentLang = lang;
-  try { localStorage.setItem('echoroom_log_lang', lang); } catch (_) {}
+  try { localStorage.setItem('sensatrium_log_lang', lang); } catch (_) {}
   const L = t();
   document.documentElement.lang = lang;
   document.title = L.docTitle;
@@ -1911,7 +1911,7 @@ document.getElementById('exportCsvBtn').addEventListener('click', () => {
   const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `echoroom-telemetry-filtered-${activeFilter}.csv`;
+  a.download = `sensatrium-telemetry-filtered-${activeFilter}.csv`;
   a.click();
 });
 

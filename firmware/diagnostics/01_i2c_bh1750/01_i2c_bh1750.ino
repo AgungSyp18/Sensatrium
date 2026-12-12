@@ -1,5 +1,5 @@
 /*
- * EchoRoom Diagnostic 01: I2C Scanner + GY-302 BH1750 Light Sensor Test
+ * Sensatrium Diagnostic 01: I2C Scanner + GY-302 BH1750 Light Sensor Test
  *
  * Wiring (Top 3.3V Rail ONLY - unplug USB while wiring!):
  *   GY-302 VCC  -> ESP32 3V3
@@ -65,7 +65,7 @@ void setup() {
   Serial.begin(115200);
   delay(800);
   Serial.println("\n================================================");
-  Serial.println(" EchoRoom Test 01: I2C Scanner + GY-302 BH1750");
+  Serial.println(" Sensatrium Test 01: I2C Scanner + GY-302 BH1750");
   Serial.println("================================================");
 
   Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN, 50000UL);

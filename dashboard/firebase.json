@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "sensatrium",
     "public": "dist",
     "ignore": [
       "firebase.json",

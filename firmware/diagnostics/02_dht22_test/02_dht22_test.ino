@@ -1,5 +1,5 @@
 /*
- * EchoRoom Diagnostic 02: 3-Pin DHT22 (AM2302) Temperature & Humidity Test
+ * Sensatrium Diagnostic 02: 3-Pin DHT22 (AM2302) Temperature & Humidity Test
  *
  * Wiring (Top 3.3V Rail ONLY - unplug USB while wiring!):
  *   Check the PCB silkscreen labels on your 3-pin DHT22 module carefully!
@@ -24,7 +24,7 @@ void setup() {
   Serial.begin(115200);
   delay(800);
   Serial.println("\n================================================");
-  Serial.println(" EchoRoom Test 02: 3-Pin DHT22 (GPIO 4)");
+  Serial.println(" Sensatrium Test 02: 3-Pin DHT22 (GPIO 4)");
   Serial.println("================================================");
   Serial.println("Sampling every 2.5 seconds (DHT22 max rate is 0.5 Hz)...");
 

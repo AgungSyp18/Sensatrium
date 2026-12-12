@@ -1,5 +1,5 @@
 /*
- * EchoRoom Diagnostic 03: HC-SR501 PIR Motion Sensor Test
+ * Sensatrium Diagnostic 03: HC-SR501 PIR Motion Sensor Test
  *
  * Wiring (Bottom 5V Rail for VCC - unplug USB while wiring!):
  *   Pop off the white plastic Fresnel dome briefly if needed to confirm VCC / OUT / GND labels!
@@ -37,7 +37,7 @@ void setup() {
   }
 
   Serial.println("\n================================================");
-  Serial.println(" EchoRoom Test 03: HC-SR501 PIR (GPIO 13)");
+  Serial.println(" Sensatrium Test 03: HC-SR501 PIR (GPIO 13)");
   Serial.println("================================================");
   Serial.println("Starting 60-second PIR warm-up. Point sensor away from movement...");
 }

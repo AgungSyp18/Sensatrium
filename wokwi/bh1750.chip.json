@@ -1,6 +1,6 @@
 {
   "name": "BH1750",
-  "author": "EchoRoom",
+  "author": "Sensatrium",
   "pins": [
     "VCC",
     "GND",
